@@ -1,3 +1,7 @@
+:root {
+    --pad: 10%;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,9 +9,14 @@
     font-family: 'Poppins', sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    /* background: #081b29;  */
+    background: #081b29;
     color: #ededed;
+    overflow-x: hidden;
 }
 
 .header {
@@ -15,7 +24,7 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 20px 10%;
+    padding: 20px var(--pad);
     background: transparent;
     display: flex;
     justify-content: space-between;
@@ -29,10 +38,9 @@ body {
     color: #ededed;
     text-decoration: none;
     font-weight: 600;
-
 }
 
-.logo::before{
+.logo::before {
     content: '';
     position: absolute;
     top: 0;
@@ -58,14 +66,26 @@ body {
     color: #00abf0;
 }
 
+/* Tombol hamburger (disembunyikan di laptop) */
+#menu-icon {
+    display: none;
+    font-size: 36px;
+    color: #ededed;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
 .home {
-    height: 100vh;
-    background: url('background_website_v3.png') no-repeat; 
+    position: relative; /* WAJIB: acuan untuk .home-sci dan .home-imgHover */
+    min-height: 100vh;
+    min-height: 100svh; /* tinggi layar HP yang akurat */
+    background: url('background_website_v3.png') no-repeat;
     background-size: cover;
     background-position: center;
     display: flex;
     align-items: center;
-    padding: 0 10%;
+    padding: 0 var(--pad);
 }
 
 .home-content {
@@ -74,12 +94,12 @@ body {
 
 .home-content h1 {
     position: relative;
-    font-size: 56px;
+    font-size: clamp(32px, 6vw, 56px); /* fleksibel mengikuti lebar layar */
     font-weight: 700;
     line-height: 1.2;
 }
 
-.home-content h1::before{
+.home-content h1::before {
     content: '';
     position: absolute;
     top: 0;
@@ -93,12 +113,12 @@ body {
 
 .home-content h3 {
     position: relative;
-    font-size: 32px;
+    font-size: clamp(20px, 4vw, 32px);
     font-weight: 700;
     color: #00abf0;
 }
 
-.home-content h3::before{
+.home-content h3::before {
     content: '';
     position: absolute;
     top: 0;
@@ -116,7 +136,7 @@ body {
     margin: 20px 0 40px;
 }
 
-.home-content p::before{
+.home-content p::before {
     content: '';
     position: absolute;
     top: 0;
@@ -132,11 +152,12 @@ body {
     position: relative;
     display: flex;
     justify-content: space-between;
-    width: 345px;
+    width: 100%;
+    max-width: 345px; /* sebelumnya width: 345px (fixed) */
     height: 50px;
 }
 
-.home-content .btn-box::before{
+.home-content .btn-box::before {
     content: '';
     position: absolute;
     top: 0;
@@ -154,7 +175,7 @@ body {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 150px;
+    width: 46%; /* sebelumnya 150px (fixed) */
     height: 100%;
     background: #00abf0;
     border: 2px solid #00abf0;
@@ -203,16 +224,16 @@ body {
     color: #081b29;
 }
 
-.home-sci{
+.home-sci {
     position: absolute;
     bottom: 40px;
+    left: var(--pad);
     width: 170px;
     display: flex;
     justify-content: space-between;
-    
 }
 
-.home-sci::before{
+.home-sci::before {
     content: '';
     position: absolute;
     top: 0;
@@ -243,47 +264,45 @@ body {
     transition: .5s;
 }
 
-.home-sci a:hover{
+.home-sci a:hover {
     color: #081b29;
-}   
+}
 
-.home-sci a::before{
+.home-sci a::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     width: 0;
     height: 100%;
-    background:#00abf0;
+    background: #00abf0;
     z-index: -1;
     transition: .5s;
 }
 
-.home-sci a:hover::before{
+.home-sci a:hover::before {
     width: 100%;
 }
 
-.home-imgHover{
+.home-imgHover {
     position: absolute;
     top: 0;
-    right: 0px;
-    width: 770px;
+    right: 0;
+    width: min(770px, 55%); /* sebelumnya 770px (fixed) */
     height: 100%;
     background: transparent;
     transition: 3s;
     animation: maniActiveHover .1s forwards;
     animation-delay: 4s;
     pointer-events: none;
-    /* border: 2px solid red; */
-
 }
 
-.home-imgHover:hover{
+.home-imgHover:hover {
     background: #081b29;
-    opacity:.8 ;
+    opacity: .8;
 }
 
-.home-imgHover::after{
+.home-imgHover::after {
     content: '';
     position: absolute;
     top: 0;
@@ -294,14 +313,109 @@ body {
     animation: showRight 1s ease forwards;
     animation-delay: 2.8s;
     z-index: 100;
-    /* background: red; */
 }
 
 /* KEYFRAME ANIMATION */
 
-@keyframes showRight{
-    100%{
+@keyframes showRight {
+    100% {
         width: 0;
+    }
+}
+
+@keyframes maniActiveHover {
+    100% {
+        pointer-events: auto;
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Laptop kecil / tablet landscape */
+@media (max-width: 1200px) {
+    :root {
+        --pad: 5%;
+    }
+}
+
+/* Tablet dan HP: menu jadi hamburger */
+@media (max-width: 991px) {
+    .header {
+        padding: 16px var(--pad);
+        background: #081b29;
+    }
+
+    #menu-icon {
+        display: block;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 10px var(--pad) 20px;
+        background: #081b29;
+        border-top: 1px solid rgba(0, 171, 240, .3);
+        display: none;
+        flex-direction: column;
+    }
+
+    .navbar.open {
+        display: flex;
+    }
+
+    .navbar a {
+        display: block;
+        margin: 0;
+        padding: 14px 0;
+        font-size: 17px;
+    }
+
+    .home {
+        padding-top: 110px;
+        padding-bottom: 120px; /* ruang untuk ikon sosial */
+    }
+
+    /* efek hover gambar tidak relevan di layar sentuh */
+    .home-imgHover {
+        display: none;
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    :root {
+        --pad: 6%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .home-content p {
+        font-size: 15px;
+        margin: 16px 0 30px;
+    }
+
+    .btn-box a {
+        font-size: 16px;
+    }
+
+    .home-sci {
+        bottom: 30px;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 380px) {
+    .home-content .btn-box {
+        height: 44px;
+    }
+
+    .btn-box a {
+        font-size: 14px;
+        letter-spacing: .5px;
     }
 }
 
